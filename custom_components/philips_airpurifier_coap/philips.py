@@ -1914,6 +1914,10 @@ class PhilipsAMF970(PhilipsAMF870):
     AVAILABLE_HUMIDIFIERS: ClassVar = [PhilipsApi.NEW2_HUMIDITY_TARGET3]
     # D03240 bit 8 is set while humidifying with an empty water tank
     AVAILABLE_BINARY_SENSORS: ClassVar = [PhilipsApi.NEW2_ERROR_CODE]
+    EXTRA_FILTERS: ClassVar = [
+        PhilipsApi.NEW2_FILTER_WICK,
+        PhilipsApi.NEW2_FILTER_WICK_REPLACE,
+    ]
 
 
 class PhilipsCX3120(PhilipsNew2GenericFan):

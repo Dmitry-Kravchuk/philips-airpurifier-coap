@@ -204,6 +204,9 @@
       "wick": {
         "name": "Wick"
       },
+      "wick_filter": {
+        "name": "Wick filter"
+      },
       "nanoprotect_filter": {
         "name": "NanoProtect filter"
       }

@@ -286,6 +286,7 @@ class FanAttributes(StrEnum):
     FILTER_HEPA = "hepa_filter"
     FILTER_ACTIVE_CARBON = "active_carbon_filter"
     FILTER_WICK = "wick"
+    FILTER_WICK_REPLACE = "wick_filter"
     FILTER_NANOPROTECT = "nanoprotect_filter"
     FILTER_NANOPROTECT_CLEAN = "pre_filter"
     FUNCTION = "function"
@@ -479,6 +480,10 @@ class PhilipsApi:
     NEW2_FILTER_NANOPROTECT = "D0540E"
     NEW2_FILTER_NANOPROTECT_PREFILTER_TOTAL = "D05207"
     NEW2_FILTER_NANOPROTECT_TOTAL = "D05408"
+    NEW2_FILTER_WICK = "D0540F"
+    NEW2_FILTER_WICK_TOTAL = "D05409"
+    NEW2_FILTER_WICK_REPLACE = "D05410"
+    NEW2_FILTER_WICK_REPLACE_TOTAL = "D0540A"
     NEW2_FAN_SPEED = "D0310D"
     NEW2_SWING = "D0320F"
     NEW2_CIRCULATION = "D0310A#1"
@@ -840,6 +845,23 @@ FILTER_TYPES: dict[str, FilterDescription] = {
         },
         FanAttributes.LABEL: FanAttributes.FILTER_NANOPROTECT_CLEAN,
         FanAttributes.TOTAL: PhilipsApi.NEW2_FILTER_NANOPROTECT_PREFILTER_TOTAL,
+        FanAttributes.TYPE: "",
+    },
+}
+
+# filters only some models have, enabled per model via EXTRA_FILTERS
+EXTRA_FILTER_TYPES: dict[str, FilterDescription] = {
+    # humidification wick of 4-in-1 devices (AMF970): cleaning and replacement counters
+    PhilipsApi.NEW2_FILTER_WICK: {
+        FanAttributes.ICON_MAP: {0: ICON.PREFILTER_WICK_CLEANING, 10: "mdi:dots-grid"},
+        FanAttributes.LABEL: FanAttributes.FILTER_WICK,
+        FanAttributes.TOTAL: PhilipsApi.NEW2_FILTER_WICK_TOTAL,
+        FanAttributes.TYPE: "",
+    },
+    PhilipsApi.NEW2_FILTER_WICK_REPLACE: {
+        FanAttributes.ICON_MAP: {0: ICON.FILTER_REPLACEMENT, 10: "mdi:dots-grid"},
+        FanAttributes.LABEL: FanAttributes.FILTER_WICK_REPLACE,
+        FanAttributes.TOTAL: PhilipsApi.NEW2_FILTER_WICK_REPLACE_TOTAL,
         FanAttributes.TYPE: "",
     },
 }

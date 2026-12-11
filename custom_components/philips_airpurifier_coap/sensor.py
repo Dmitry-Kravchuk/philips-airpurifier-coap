@@ -24,6 +24,7 @@ from homeassistant.helpers.typing import StateType
 from .config_entry_data import ConfigEntryData
 from .const import (
     DOMAIN,
+    EXTRA_FILTER_TYPES,
     EXTRA_SENSOR_TYPES,
     FILTER_TYPES,
     SENSOR_TYPES,
@@ -51,6 +52,7 @@ async def async_setup_entry(
     unavailable_filters = []
     unavailable_sensors = []
     extra_sensors = []
+    extra_filters = []
 
     if model_class:
         for cls in reversed(model_class.__mro__):
@@ -60,6 +62,8 @@ async def async_setup_entry(
             unavailable_sensors.extend(cls_unavailable_sensors)
             cls_extra_sensors = getattr(cls, "EXTRA_SENSORS", [])
             extra_sensors.extend(cls_extra_sensors)
+            cls_extra_filters = getattr(cls, "EXTRA_FILTERS", [])
+            extra_filters.extend(cls_extra_filters)
 
     sensors = (
         [
@@ -76,6 +80,11 @@ async def async_setup_entry(
             PhilipsFilterSensor(hass, entry, config_entry_data, _filter)
             for _filter in FILTER_TYPES
             if _filter in status and _filter not in unavailable_filters
+        ]
+        + [
+            PhilipsFilterSensor(hass, entry, config_entry_data, _filter)
+            for _filter in EXTRA_FILTER_TYPES
+            if _filter in status and _filter in extra_filters
         ]
     )
 
@@ -161,7 +170,11 @@ class PhilipsFilterSensor(PhilipsEntity, SensorEntity):
 
         self._model = config_entry_data.device_information.model
 
-        self._description = FILTER_TYPES[kind]
+        # the filter could be a normal filter or an extra filter
+        if kind in FILTER_TYPES:
+            self._description = FILTER_TYPES[kind]
+        else:
+            self._description = EXTRA_FILTER_TYPES[kind]
         self._icon_map = self._description.get(FanAttributes.ICON_MAP)
         self._norm_icon = next(iter(self._icon_map.items()))[1] if self._icon_map is not None else None
         self._attr_entity_category = EntityCategory.DIAGNOSTIC
