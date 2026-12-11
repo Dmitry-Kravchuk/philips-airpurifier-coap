@@ -1912,6 +1912,8 @@ class PhilipsAMF970(PhilipsAMF870):
     AVAILABLE_SELECTS: ClassVar = [PhilipsApi.NEW2_HEATING_HUMIDIFICATION]
     UNAVAILABLE_SELECTS: ClassVar = [PhilipsApi.NEW2_HEATING]
     AVAILABLE_HUMIDIFIERS: ClassVar = [PhilipsApi.NEW2_HUMIDITY_TARGET3]
+    # D03240 bit 8 is set while humidifying with an empty water tank
+    AVAILABLE_BINARY_SENSORS: ClassVar = [PhilipsApi.NEW2_ERROR_CODE]
 
 
 class PhilipsCX3120(PhilipsNew2GenericFan):

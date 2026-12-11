@@ -1106,9 +1106,10 @@ HUMIDIFIER_TYPES: dict[str, HumidifierDescription] = {
         FanAttributes.HUMIDIFYING: 4,
         FanAttributes.IDLE: 2,
         FanAttributes.SWITCH: True,
+        # the Air+ app offers 30/40/50/60/70 %
         FanAttributes.MAX_HUMIDITY: 70,
-        FanAttributes.MIN_HUMIDITY: 40,
-        FanAttributes.STEP: 5,
+        FanAttributes.MIN_HUMIDITY: 30,
+        FanAttributes.STEP: 10,
     },
 }
 
