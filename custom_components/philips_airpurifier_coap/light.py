@@ -49,13 +49,18 @@ async def async_setup_entry(
     model_class = model_to_class.get(model)
     if model_class:
         available_lights = []
+        unavailable_lights = []
 
         for cls in reversed(model_class.__mro__):
             cls_available_lights = getattr(cls, "AVAILABLE_LIGHTS", [])
             available_lights.extend(cls_available_lights)
+            cls_unavailable_lights = getattr(cls, "UNAVAILABLE_LIGHTS", [])
+            unavailable_lights.extend(cls_unavailable_lights)
 
         lights = [
-            PhilipsLight(hass, entry, config_entry_data, light) for light in LIGHT_TYPES if light in available_lights
+            PhilipsLight(hass, entry, config_entry_data, light)
+            for light in LIGHT_TYPES
+            if light in available_lights and light not in unavailable_lights
         ]
 
         async_add_entities(lights, update_before_add=False)
