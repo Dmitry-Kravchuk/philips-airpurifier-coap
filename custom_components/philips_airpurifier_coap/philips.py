@@ -1904,6 +1904,16 @@ class PhilipsAMF870(PhilipsAMFxxx):
     AVAILABLE_NUMBERS: ClassVar = [PhilipsApi.NEW2_TARGET_TEMP]
 
 
+class PhilipsAMF970(PhilipsAMF870):
+    """AMF970."""
+
+    AVAILABLE_LIGHTS: ClassVar = [PhilipsApi.NEW2_DISPLAY_BACKLIGHT3]
+    UNAVAILABLE_LIGHTS: ClassVar = [PhilipsApi.NEW2_DISPLAY_BACKLIGHT]
+    AVAILABLE_SELECTS: ClassVar = [PhilipsApi.NEW2_HEATING_HUMIDIFICATION]
+    UNAVAILABLE_SELECTS: ClassVar = [PhilipsApi.NEW2_HEATING]
+    AVAILABLE_HUMIDIFIERS: ClassVar = [PhilipsApi.NEW2_HUMIDITY_TARGET3]
+
+
 class PhilipsCX3120(PhilipsNew2GenericFan):
     """CX3120."""
 
@@ -2271,6 +2281,7 @@ model_to_class = {
     FanModel.AC5660: PhilipsAC5660,
     FanModel.AMF765: PhilipsAMF765,
     FanModel.AMF870: PhilipsAMF870,
+    FanModel.AMF970: PhilipsAMF970,
     FanModel.CX3120: PhilipsCX3120,
     FanModel.CX5120: PhilipsCX5120,
     FanModel.CX3550: PhilipsCX3550,
