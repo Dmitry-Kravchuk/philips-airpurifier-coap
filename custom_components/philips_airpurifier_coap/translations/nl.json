@@ -122,7 +122,7 @@
       "pm25": {
         "name": "PM2.5"
       },
-      "gas": {
+      "gas_level": {
         "name": "Gas"
       },
       "total_volatile_organic_compounds": {
@@ -234,10 +234,10 @@
       }
     },
     "number": {
-      "oscillaton": {
+      "oscillation": {
         "name": "Oscillatie"
       },
-      "target_temp": {
+      "target_temperature": {
         "name": "Doeltemperatuur"
       }
     }
