@@ -14,6 +14,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import (
     ATTR_DEVICE_CLASS,
+    ATTR_ICON,
     ATTR_TEMPERATURE,
     CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
     CONF_ENTITY_CATEGORY,
@@ -340,6 +341,7 @@ class FanAttributes(StrEnum):
     MAX = "max"
     STEP = "step"
     TIMER = "timer"
+    FAN_SPEED = "fan_speed"
     TEMPERATURE = "temperature"
     TARGET_TEMP = "target_temperature"
     MIN_TEMPERATURE = "min_temperature"
@@ -474,6 +476,7 @@ class PhilipsApi:
     NEW2_ERROR_CODE = "D03240"
     NEW2_HUMIDITY_TARGET = "D03128#1"
     NEW2_HUMIDITY_TARGET2 = "D03128#2"
+    NEW2_HUMIDITY_TARGET_NUMBER = "D03128"  # plain number entity (AMF970)
     NEW2_HUMIDITY_TARGET3 = "D03128#3"
     NEW2_HUMIDIFYING = "D0312B"
     NEW2_FILTER_NANOPROTECT_PREFILTER = "D0520D"
@@ -492,6 +495,7 @@ class PhilipsApi:
     NEW2_OSCILLATION = "D0320F"
     NEW2_MODE_A = "D0310A"
     NEW2_MODE_B = "D0310C"
+    NEW2_FAN_SPEED_SELECT = "D0310C#1"  # fan speed as a select (AMF970)
     NEW2_MODE_C = "D0310D"
     NEW2_TIMER = "D03110#1"
     NEW2_TIMER2 = "D03110#2"
@@ -575,6 +579,12 @@ class PhilipsApi:
         68: HeatingAction.LOW,
         -16: HeatingAction.IDLE,
         0: HeatingAction.FAN,
+    }
+    # AMF970: D0310C setpoint as offered by the Air+ app
+    FAN_SPEED_MAP: ClassVar = {
+        0: "auto",
+        17: "sleep",
+        **{speed: str(speed) for speed in range(1, 11)},
     }
     TIMER_MAP: ClassVar = {
         0: "Off",
@@ -756,7 +766,14 @@ SENSOR_TYPES: dict[str, SensorDescription] = {
 }
 
 
-EXTRA_SENSOR_TYPES: dict[str, SensorDescription] = {}
+EXTRA_SENSOR_TYPES: dict[str, SensorDescription] = {
+    # fan level the device is actually running at (AMF970)
+    PhilipsApi.NEW2_FAN_SPEED: {
+        FanAttributes.ICON_MAP: {0: "mdi:fan"},
+        FanAttributes.LABEL: FanAttributes.ACTUAL_FAN_SPEED,
+        ATTR_STATE_CLASS: SensorStateClass.MEASUREMENT,
+    },
+}
 
 BINARY_SENSOR_TYPES: dict[str, SensorDescription] = {
     # binary device sensors
@@ -1041,9 +1058,22 @@ SELECT_TYPES: dict[str, SelectDescription] = {
         CONF_ENTITY_CATEGORY: EntityCategory.CONFIG,
         OPTIONS: PhilipsApi.TIMER2_MAP,
     },
+    PhilipsApi.NEW2_FAN_SPEED_SELECT: {
+        FanAttributes.LABEL: FanAttributes.FAN_SPEED,
+        OPTIONS: PhilipsApi.FAN_SPEED_MAP,
+    },
 }
 
 NUMBER_TYPES: dict[str, NumberDescription] = {
+    PhilipsApi.NEW2_HUMIDITY_TARGET_NUMBER: {
+        FanAttributes.LABEL: FanAttributes.HUMIDITY_TARGET,
+        ATTR_ICON: "mdi:water-percent",
+        FanAttributes.UNIT: PERCENTAGE,
+        FanAttributes.OFF: 30,
+        FanAttributes.MIN: 30,
+        FanAttributes.MAX: 70,
+        FanAttributes.STEP: 10,
+    },
     PhilipsApi.NEW2_OSCILLATION: {
         FanAttributes.LABEL: FanAttributes.OSCILLATION,
         CONF_ENTITY_CATEGORY: EntityCategory.CONFIG,

@@ -209,6 +209,9 @@
       },
       "nanoprotect_filter": {
         "name": "NanoProtect filter"
+      },
+      "actual_fan_speed": {
+        "name": "Actual fan speed"
       }
     },
     "switch": {
@@ -283,6 +286,13 @@
           "off": "Off",
           "on": "On"
         }
+      },
+      "fan_speed": {
+        "name": "Fan speed",
+        "state": {
+          "auto": "Auto",
+          "sleep": "Sleep"
+        }
       }
     },
     "number": {
@@ -291,6 +301,9 @@
       },
       "target_temperature": {
         "name": "Target temperature"
+      },
+      "humidity_target": {
+        "name": "Target humidity"
       }
     }
   }
